@@ -1,0 +1,34 @@
+-- 1a. Select all columns from products
+SELECT *
+FROM Sales_db.products;
+
+-- 1b. Select only name and phone from shippers
+SELECT name, phone
+FROM Sales_db.shippers;
+
+-- 2. Find average, maximum, and minimum price in products
+SELECT
+    AVG(price) AS avg_price,
+    MAX(price) AS max_price,
+    MIN(price) AS min_price
+FROM Sales_db.products;
+
+-- 3. Select unique pairs of category_id and price, ordered by price descending, limit 10 rows
+SELECT DISTINCT category_id, price
+FROM Sales_db.products
+ORDER BY price DESC
+LIMIT 10;
+
+-- 4. Count products with price between 20 and 100
+SELECT COUNT(*) AS products_count
+FROM Sales_db.products
+WHERE price BETWEEN 20 AND 100;
+
+-- 5. Count products and find average price for each supplier
+SELECT
+    supplier_id,
+    COUNT(*) AS products_count,
+    AVG(price) AS avg_price
+FROM Sales_db.products
+GROUP BY supplier_id
+ORDER BY supplier_id;
